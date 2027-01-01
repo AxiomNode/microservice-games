@@ -1,4 +1,4 @@
-# One image (microservice-quizz/src/Dockerfile) run as two services; GAME_TYPE selects the game.
+# One image (microservice-games/src/Dockerfile) run as two services; GAME_TYPE selects the game.
 # Both games share the quiz database (every row carries its gameType). The image does not sync the schema
 # on its own, so `command` runs `prisma db push` first; word-pass starts after quiz so the two pushes never
 # race on a fresh volume. Upgrading from the old two-database stack: `docker compose up -d --remove-orphans`
@@ -10,7 +10,7 @@ x-games-api: &games-api
     ["sh", "-c", "npx --no-install prisma db push --skip-generate && node dist/app/server.js"]
   build:
     context: ..
-    dockerfile: microservice-quizz/src/Dockerfile
+    dockerfile: microservice-games/src/Dockerfile
   extra_hosts:
     - "host.docker.internal:host-gateway"
   env_file:
